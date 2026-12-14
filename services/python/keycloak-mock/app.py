@@ -514,7 +514,7 @@ async def verify(authorization: str = Header(...)):
 
 
 @app.post("/auth/logout")
-async def logout(authorization: str = Header(...), req: Request):
+async def logout(req: Request, authorization: str = Header(...)):
     pool = await get_db()
     ip = req.client.host if req.client else ""
     token = authorization.replace("Bearer ", "") if authorization.startswith("Bearer ") else authorization
@@ -565,7 +565,7 @@ async def register(request: UserCreate, req: Request):
 
 
 @app.post("/auth/change-password")
-async def change_password(request: PasswordChangeRequest, authorization: str = Header(...), req: Request):
+async def change_password(request: PasswordChangeRequest, req: Request, authorization: str = Header(...)):
     pool = await get_db()
     ip = req.client.host if req.client else ""
     token = authorization.replace("Bearer ", "")
@@ -595,7 +595,7 @@ async def change_password(request: PasswordChangeRequest, authorization: str = H
 
 
 @app.post("/auth/assign-roles")
-async def assign_roles(request: RoleAssignment, authorization: str = Header(...), req: Request):
+async def assign_roles(request: RoleAssignment, req: Request, authorization: str = Header(...)):
     pool = await get_db()
     ip = req.client.host if req.client else ""
     token = authorization.replace("Bearer ", "")

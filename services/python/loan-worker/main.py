@@ -19,8 +19,6 @@ from flask import Flask, jsonify, request
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from shared.middleware import (
-
 # PostgreSQL persistence
 import os as _os
 import logging as _logging
@@ -64,6 +62,9 @@ async def db_execute_cmd(query: str, *args) -> bool:
     except Exception as e:
         _db_logger.error(f"[DB] Command error: {e}")
         return False
+
+
+from shared.middleware import (
     # Idempotency
     IdempotencyService,
     ProcessedEventsTracker,

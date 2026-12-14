@@ -330,7 +330,8 @@ def run_full_pipeline(
     stats_path.write_text(json.dumps(stats, indent=2))
     print(f"  Total images: {stats['total_images']}")
     print(f"  Total annotations: {stats['total_annotations']}")
-    print(f"  Splits: {', '.join(f'{k}={v[\"images\"]}' for k, v in stats['splits'].items())}")
+    split_summary = ", ".join(f"{k}={v['images']}" for k, v in stats['splits'].items())
+    print(f"  Splits: {split_summary}")
     print(f"  Stats saved: {stats_path}")
 
     # Step 5: Create training configs
